@@ -1,0 +1,29 @@
+# Codegen overrides for UEFA Euro 2008 (EU v2 default.xex, image 0x82000000-0x83230000, entry 0x8241C5E8).
+
+[functions]
+
+# 30 fps in cutscenes / set pieces: sub_825C15A0 calls SetPresentInterval
+# (sub_826B1CD0, device+0x178) with 2 while any of its five presentation flags is set and with 1
+# after. Hook at the load of the device pointer, right after "li r4, 2": src/euro2008_fps.cpp keeps
+# r4 at 1 when --euro2008_60fps_cutscenes is on (default).
+[[midasm_hook]]
+name = "EuroCutscenePresentHook"
+address = 0x825C16F4
+registers = ["r4"]
+
+# The rest of the cutscene cap: sub_8227DCA0 spin-waits in sub_82276008 for
+# 1/40 s per frame (li r4, 0x28 = 40 fps) while the presentation object's flags (vtable +8 / +0x18, the same as
+# sub_825C15A0's) are set. Hook after the li: src/euro2008_fps.cpp raises it to 1000 (no game-side limit; ReGPU's
+# frame cap sets the rate) when --euro2008_60fps_cutscenes is on.
+[[midasm_hook]]
+name = "EuroCutsceneLimitHook"
+address = 0x8227DD24
+registers = ["r4"]
+
+# [goalnets] No goal nets: the net update sub_825D6F70 returns early while the byte 0x83079FFE is set, which the
+# net setup sub_825D8C18 sets when the config key DISABLE_GOALNET reads 1 - and 1 is its default when the key is missing
+# (our files have no such key; platform.ini via euro2008_engine_ini did not reach that config). Read as 0 at the compare.
+[[midasm_hook]]
+name = "EuroGoalNetsHook"
+address = 0x825D6FE8
+registers = ["r11"]

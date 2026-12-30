@@ -1,0 +1,19 @@
+# Euro 2008: functions without .pdata entries that the analysis did not register (first codegen,
+# 30 Nov 2026: 5 UnresolvedCall). Sizes checked by disassembly of the EU v2 image.
+# Each one is reached by a tail branch (b) from another function, or through a data pointer.
+
+[functions]
+# Leaf: counter increment (mr r11,r3; lwz 8; +1; stw; blr). 1 tail branch (0x82CCB834), 8 data pointers.
+0x82CC86E0 = { size = 0x14 }
+# this-adjust thunk "addi r3,r3,-4; b 0x82CC89D8" in the same gap, 1 data pointer (vtable).
+0x82CC86D8 = { size = 0x8 }
+# Leaf: flag check / latch at +0x41, ends with blr at 0x82A31B70. Tail branch from 0x82A6DFFC.
+0x82A31B10 = { size = 0x64 }
+# Four VMX128 leaf functions of the same shape in the gap 0x82DCA4A0..0x82DCB190 (no stack frame,
+# early blr, loop head at +0x14 that the function branches back to). Each is reached by one tail
+# branch; only the first one failed (0x82DCA4A0 from 0x82DCB1F4, loop head 0x82DCA4B4), the other
+# three are listed so they do not fail later.
+0x82DCA4A0 = { size = 0x338 }
+0x82DCA7D8 = { size = 0x334 }
+0x82DCAB10 = { size = 0x340 }
+0x82DCAE50 = { size = 0x340 }

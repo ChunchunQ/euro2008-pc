@@ -1,0 +1,13 @@
+# UEFA Euro 2008 (Xbox 360, EU disc v2, Title ID 4541083F) -> PC, ReXGlue static recompilation.
+# Format as the shared SDK's (0.10.0, MK9's mk9_manifest.toml). Codegen: codegen.bat (rexglue.exe from .\sdk).
+# Register options (ctr_as_local, ...) stay OFF until the first offline boot is stable (docs: DEBUG_KIT.md 8).
+
+[project]
+name = "euro2008"
+sdk_version = "0.10.0"
+game_root = "assets"
+
+[entrypoint]
+file_path = "assets/default.xex"
+out_directory_path = "generated/default"
+includes = ["config/functions.toml", "config/rexcrt.toml", "config/pointer_funcs.toml", "config/euro2008_overrides.toml"]

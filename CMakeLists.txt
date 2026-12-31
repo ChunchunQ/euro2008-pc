@@ -27,6 +27,7 @@ set(EURO2008_SOURCES
     src/euro2008_handles.cpp
     src/euro2008_footsteps.cpp
     src/euro2008_usbcam.cpp
+    src/input_lock.cpp
     src/offline/offline_setup.cpp
 )
 
